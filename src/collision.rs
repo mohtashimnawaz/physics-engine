@@ -126,8 +126,8 @@ fn polygon_polygon_sat(pa: &[Vec2], pa_pos: Vec2, pb: &[Vec2], pb_pos: Vec2) -> 
     if let Some((p1, a1)) = check(pa, pa_pos, pb, pb_pos, penetration, best_axis) {
         penetration = p1; best_axis = a1;
     } else { return None; }
-    if let Some((p2, a2)) = check(pb, pb_pos, pa, pa_pos, penetration, best_axis) {
-        if p2 < penetration { penetration = p2; best_axis = a2; }
+    if let Some((p2, _a2)) = check(pb, pb_pos, pa, pa_pos, penetration, best_axis) {
+        if p2 < penetration { penetration = p2; }
     } else { return None; }
 
     // approximate contact point as midpoint of centroid-distance
